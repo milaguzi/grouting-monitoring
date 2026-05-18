@@ -1,13 +1,18 @@
+# Python
 __pycache__/
-*.py[cod]
-.venv/
-venv/
-.env
+*.pyc
+*.pkl
 
-*.log
-*.tmp
+# Data and models
+data/
+models/
+*.h5
+*.pt
 
-# Keep real project data out of git unless it is anonymized sample data.
-data/raw/
-data/private/
+# MATLAB
+*.mat
 
+# OS
+.DS_Store
+.vscode/
+.idea/
