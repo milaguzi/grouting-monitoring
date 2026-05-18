@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+*.log
+*.tmp
+
+# Keep real project data out of git unless it is anonymized sample data.
+data/raw/
+data/private/
+

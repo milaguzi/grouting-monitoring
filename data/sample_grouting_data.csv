@@ -1,0 +1,7 @@
+timestamp,hole_id,pressure_mpa,flow_l_min,cumulative_volume_l,status
+2026-05-18 09:00:00,H01,0.35,12.0,0,normal
+2026-05-18 09:01:00,H01,0.38,12.4,12.4,normal
+2026-05-18 09:02:00,H01,0.41,12.8,25.2,normal
+2026-05-18 09:03:00,H01,0.55,13.5,38.7,normal
+2026-05-18 09:04:00,H01,0.82,9.2,47.9,warning
+
