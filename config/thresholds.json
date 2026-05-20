@@ -1,0 +1,21 @@
+{
+  "default": {
+    "pressure_min_mpa": 0.2,
+    "pressure_max_mpa": 1.5,
+    "flow_min_lpm": 5.0,
+    "flow_max_lpm": 80.0,
+    "density_min_g_cm3": 1.2,
+    "density_max_g_cm3": 1.8,
+    "volume_jump_max_l": 500.0
+  },
+  "ZJ-01": {
+    "pressure_min_mpa": 0.3,
+    "pressure_max_mpa": 1.2,
+    "flow_min_lpm": 10.0,
+    "flow_max_lpm": 60.0,
+    "density_min_g_cm3": 1.35,
+    "density_max_g_cm3": 1.7,
+    "volume_jump_max_l": 300.0
+  }
+}
+

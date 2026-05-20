@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grouting-monitoring"
+version = "0.1.0"
+description = "Monitoring toolkit for grouting process data, quality indicators, and early warnings."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "zhujiangjiance" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.scripts]
+grouting-monitor = "grouting_monitoring.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
