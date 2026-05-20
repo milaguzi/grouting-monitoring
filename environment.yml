@@ -1,0 +1,19 @@
+name: grouting-monitoring
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - pip
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - pytorch
+  - torchvision
+  - scikit-learn
+  - jupyterlab
+  - pip:
+    - pyvista
+    - pyevtk
+    - meshio
+    - tifffile

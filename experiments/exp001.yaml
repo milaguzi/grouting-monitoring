@@ -1,0 +1,14 @@
+description: "2D axisymmetric quick test: small mesh, 8 electrodes, time-lapse inject at x=0.5"
+comsol:
+  template: comsol/grouting_template.mph
+  parameters:
+    inject_cond: [0.01, 0.05, 0.1]
+    inject_x: [0.0, 0.5]
+  time_points: [0, 10, 20, 50]
+eidors:
+  contact_impedance: 0.01
+  measurement_pattern: symmetric_4_electrode
+ml:
+  model: simple_mlp
+  epochs: 10
+  batch_size: 8

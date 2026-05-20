@@ -9,11 +9,24 @@ venv/
 dist/
 build/
 *.log
+
+# Generated data and large model outputs
 data/raw/
 data/processed/
+models/
 *.mph
 *.mph.lock
 *.mat
 *.fig
 *.asv
 *.mlx
+
+# ML artifacts
+*.pkl
+*.h5
+*.pt
+
+# Editor and OS files
+.DS_Store
+.vscode/
+.idea/

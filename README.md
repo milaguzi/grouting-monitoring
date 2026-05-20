@@ -28,7 +28,7 @@ Use the standard EIDORS differential inversion chain as the primary research lin
 6. `eidors/pipeline/run_eidors_standard_diff_inversion.m`
    Runs the standard cumulative and incremental time-lapse inversion.
 7. `eidors/visualization/*.m`
-   Generates section and clean 3D anomaly figures for reporting.
+   Generates section, clean 3D anomaly, and focused grouting-process figures.
 
 See `docs/pipeline.md` for detailed inputs, outputs, and file dependencies.
 
@@ -51,6 +51,27 @@ Large binary files are intentionally not tracked by default:
 
 Keep them in `D:\new_modle` or another external data location, then document their paths in
 `docs/data_manifest.md`.
+
+## Focused Grouting Visualization
+
+After generating `D:\new_modle\eidors_standard_diff_result.mat`, run this in MATLAB GUI:
+
+```matlab
+cd('D:\new_modle')
+plot_grouting_process_focus
+```
+
+Expected outputs:
+
+```text
+D:\new_modle\figures\grouting_process_focus_t1.png
+D:\new_modle\figures\grouting_process_focus_t2.png
+D:\new_modle\figures\grouting_process_focus_t3.png
+D:\new_modle\figures\grouting_process_focus.gif
+```
+
+The script hides the background model and keeps only the strongest low-resistivity anomaly
+associated with grouting.
 
 ## Python Quick Start
 
