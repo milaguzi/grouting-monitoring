@@ -9,25 +9,15 @@
 | `eidors/pipeline/build_eidors_fmdl_from_comsol_mesh_small.m` | same name | COMSOL mesh to EIDORS fmdl |
 | `eidors/pipeline/build_small_wenner_stimulation.m` | same name | Wenner stimulation protocol |
 | `eidors/pipeline/calc_small_jacobian.m` | same name | Jacobian computation |
-| `eidors/pipeline/run_eidors_standard_diff_inversion.m` | same name | Baseline inversion |
+| `eidors/pipeline/run_eidors_rbf_tilt_ridge_inversion.m` | same name | Selected sparse tilted-ridge RBF inversion |
 
 ## Keep for Final Figures
 
 | Repository Path | Reason |
 | --- | --- |
-| `eidors/visualization/plot_eidors_standard_diff_drho_sections.m` | Section figures |
-| `eidors/visualization/plot_eidors_standard_diff_drho_3d_clean.m` | Clean grouting anomaly volume |
-| `eidors/visualization/plot_eidors_3d_from_elements_clean.m` | Element-based 3D result, less interpolation artifact |
-| `eidors/visualization/plot_grouting_process_focus.m` | Focused grouting-process PNG/GIF with background hidden |
-
-## Keep as Enhanced Method
-
-| Repository Path | Reason |
-| --- | --- |
-| `eidors/fracture_guided/build_small_fracture_guided_coarse_map.m` | Fracture-prior parameterization |
-| `eidors/fracture_guided/run_small_fracture_guided_cumulative_inversion.m` | Fracture-guided inversion |
-| `eidors/fracture_guided/plot_fracture_guided_low_res_path_slice.m` | Fracture path slice plot |
-| `eidors/fracture_guided/plot_fracture_guided_sn_path.m` | Fracture-coordinate visualization |
+| `eidors/visualization/plot_rbf_tilt_ridge_truth_vs_eidors_sections.m` | 2D validation against COMSOL truth |
+| `eidors/visualization/plot_rbf_tilt_ridge_3d_anomaly.m` | Final 3D anomaly at one time step |
+| `eidors/visualization/plot_rbf_tilt_ridge_3d_timelapse.m` | Final 3D time-lapse PNG/GIF |
 
 ## Archive as Early Experiments
 

@@ -8,7 +8,7 @@ clc;
 
 %% 1. ¬∑æ∂…Ë÷√
 filepath1 = 'D:\new_modle\';
-model_name = 'zy_1_1.mph';
+model_name = 'zy_1_1new.mph';
 
 cd(filepath1)
 

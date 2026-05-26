@@ -24,16 +24,9 @@ D:\new_modle
 | `fine_mesh_complex_eidors_fixed.mat` | Present, regenerated 2026-05-20 | Intermediate EIDORS fmdl after mesh conversion |
 | `small_fmdl_with_stim.mat` | Present, regenerated 2026-05-20 | EIDORS fmdl with Wenner stimulation |
 | `small_jacobian.mat` | Present, regenerated 2026-05-20 | Jacobian matrix |
-| `eidors_standard_diff_result.mat` | Present, regenerated 2026-05-20 | Baseline EIDORS inversion |
-| `eidors_3d_clean_result.mat` | Present, older than regenerated inversion | Clean 3D visualization result |
-| `eidors_3d_element_based_result.mat` | Present, older than regenerated inversion | Element-based clean 3D result |
-
-## Fracture-Guided Products
-
-| File | Status | Role |
-| --- | --- | --- |
-| `small_fracture_guided_coarse_map.mat` | Present | Fracture-prior coarse map |
-| `small_fracture_guided_cumulative_result.mat` | Present | Fracture-guided cumulative inversion |
+| `eidors_diff_result_rbf_tilt_ridge_hp2e-3_l1p1e-2.mat` | Present, retained 2026-05-24 | Selected sparse tilted-ridge RBF inversion |
+| `rbf_tilt_ridge_3d_anomaly.mat` | Present, retained 2026-05-24 | Single-time 3D anomaly visualization data |
+| `rbf_tilt_ridge_3d_timelapse.mat` | Present, retained 2026-05-24 | 3D time-lapse visualization data |
 
 ## Git Policy
 

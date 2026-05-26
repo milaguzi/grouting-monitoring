@@ -18,20 +18,28 @@ The repository copies the MATLAB scripts, but large binary data should remain ex
 Script:
 
 ```text
-comsol/scripts/zy1_1.m
+comsol/scripts/zy1_1_fixed53_superposition.m
 ```
 
 Purpose:
 
 - loads `zy_1_1.mph`;
-- runs Wenner-style four-electrode measurements;
-- exports voltage differences and measurement metadata.
+- keeps electrode 53 as the fixed return electrode;
+- runs one solve per variable current electrode `p`, using `p -> 53`;
+- records all electrode voltages in parallel for each fixed-remote solve;
+- reconstructs the original Wenner `A -> B` measurement by superposition:
+  `dU = (V_A53(M)-V_A53(N)) - (V_B53(M)-V_B53(N))`;
+- exports reconstructed voltage differences, fixed-remote voltage fields, and
+  measurement metadata.
 
 Expected output:
 
 ```text
-forward_fine_Wenner_data.mat
+forward_fine_Wenner_fixed53_superposition_data.mat
 ```
+
+The older `comsol/scripts/zy1_1.m` and `zy1_1_parallel_voltage.m` scripts are
+kept for reproducing earlier workflows.
 
 ### 2. Export COMSOL mesh
 
@@ -76,7 +84,7 @@ Inputs:
 
 ```text
 fine_mesh_complex_eidors_fixed.mat
-forward_fine_Wenner_data.mat
+forward_fine_Wenner_fixed53_superposition_data.mat
 ```
 
 Expected output:
@@ -103,34 +111,37 @@ small_jacobian.mat
 
 Status: regenerated in `D:\new_modle` on 2026-05-20.
 
-### 6. Run standard EIDORS differential inversion
+### 6. Run sparse tilted-ridge RBF EIDORS inversion
 
 Script:
 
 ```text
-eidors/pipeline/run_eidors_standard_diff_inversion.m
+eidors/pipeline/run_eidors_rbf_tilt_ridge_inversion.m
 ```
 
 Expected output:
 
 ```text
-eidors_standard_diff_result.mat
+eidors_diff_result_rbf_tilt_ridge_hp2e-3_l1p1e-2.mat
 ```
 
-This is the recommended baseline inversion result.
-
-Status: regenerated in `D:\new_modle` on 2026-05-20.
+This is the retained inversion algorithm. It parameterizes the conductivity
+change as nonnegative amplitudes of tilted ridge-like RBF bases, which helps
+recover a continuous grouting path without using COMSOL truth as an inversion
+prior.
 
 ### 7. Generate final visualizations
 
 Recommended scripts:
 
 ```text
-eidors/visualization/plot_eidors_standard_diff_drho_sections.m
-eidors/visualization/plot_eidors_standard_diff_drho_3d_clean.m
-eidors/visualization/plot_eidors_3d_from_elements_clean.m
-eidors/visualization/plot_grouting_process_focus.m
+eidors/visualization/plot_rbf_tilt_ridge_truth_vs_eidors_sections.m
+eidors/visualization/plot_rbf_tilt_ridge_3d_anomaly.m
+eidors/visualization/plot_rbf_tilt_ridge_3d_timelapse.m
 ```
+
+The 2D section script uses COMSOL truth only for validation. The 3D scripts
+plot the retained EIDORS inversion result.
 
 Purpose:
 

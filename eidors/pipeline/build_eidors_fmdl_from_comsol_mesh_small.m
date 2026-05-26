@@ -7,7 +7,7 @@ clc;
 
 %% 1. 路径设置
 filepath1 = 'D:\new_modle\';
-model_name = 'zy_1_1.mph';
+model_name = 'zy_1_1new.mph';
 
 cd(filepath1)
 
@@ -126,17 +126,13 @@ boundary_nodes = unique(fmdl.boundary(:));
 fprintf('边界节点数量：%d\n', length(boundary_nodes));
 
 %% 9. 小模型电极编号
-cx1 = [25, 27, 31, 46, 48, 51, 53, 56, 61, 72, 75, 77, 80, 82, 86, 101, 103];
+cx1 = [26, 28, 30, 33, 35, 38, 47, 54, 57, 59, 62, 64, 66];
 
-cx2 = [26, 28, 43, 47, 49, 52, 54, 57, 67, 73, 76, 78, 81, 83, 98, 102, 104];
+cx2 = [25, 27, 29, 32, 34, 37, 41, 52, 56, 58, 61, 63, 65];
 
-cx3 = 29:45;
+lines = {cx1, cx2};
 
-cx4 = 84:100;
-
-lines = {cx1, cx2, cx3, cx4};
-
-elec_dom_all = unique([cx1, cx2, cx3, cx4]);
+elec_dom_all = unique([cx1, cx2]);
 elec_dom_all = elec_dom_all(:);
 
 Nelec = length(elec_dom_all);

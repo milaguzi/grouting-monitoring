@@ -2,7 +2,7 @@
 % 根据 COMSOL 正演数据 meas_info 构建 EIDORS 160 组温纳测量协议
 % 输入：
 %   fine_mesh_complex_eidors_fixed.mat
-%   forward_fine_Wenner_data.mat
+%   forward_fine_Wenner_fixed53_superposition_data.mat
 % 输出：
 %   small_fmdl_with_stim.mat
 
@@ -16,7 +16,7 @@ cd(filepath1)
 load(fullfile(filepath1, 'fine_mesh_complex_eidors_fixed.mat'), ...
     'fmdl', 'elec_dom_all', 'elec_nodes', 'elec_pos', 'lines');
 
-S = load(fullfile(filepath1, 'forward_fine_Wenner_data.mat'));
+S = load(fullfile(filepath1, 'forward_fine_Wenner_fixed53_superposition_data.mat'));
 
 meas_info = S.meas_info;
 d_aU      = S.d_aU;
@@ -41,13 +41,13 @@ end
 
 %% 3. 检查 meas_info 中的电极列
 % 你之前正演脚本中 meas_info 格式为：
-% [col, k, m, dom1, dom2, dom3, dom4, K_m, a_m]
-% 其中 dom1/dom2 为供电电极，dom3/dom4 为测量电极
+% [col, k, m, A, M, N, B, K_m, a_m]
+% 其中 A/B 为供电电极，M/N 为测量电极
 
 A_dom = meas_info(:,4);
-B_dom = meas_info(:,5);
-M_dom = meas_info(:,6);
-N_dom = meas_info(:,7);
+M_dom = meas_info(:,5);
+N_dom = meas_info(:,6);
+B_dom = meas_info(:,7);
 
 fprintf('\nmeas_info 电极编号范围：\n');
 fprintf('A_dom: %d ~ %d\n', min(A_dom), max(A_dom));

@@ -3,8 +3,8 @@
 This project organizes a reproducible grouting monitoring workflow built from:
 
 - a COMSOL Richards-equation and electric-current forward model;
-- MATLAB/EIDORS time-lapse differential inversion;
-- optional fracture-guided inversion using prior fracture geometry;
+- MATLAB/EIDORS time-lapse inversion with a sparse tilted-ridge RBF
+  parameterization for grouting-path recovery;
 - Python utilities for field grouting monitoring records and warning analysis.
 
 The current COMSOL/EIDORS source material comes from `D:\new_modle`, especially
@@ -12,7 +12,7 @@ the initial model `zy_1_1.mph`.
 
 ## Main Workflow
 
-Use the standard EIDORS differential inversion chain as the primary research line:
+Use the tilted-ridge RBF EIDORS inversion chain as the primary research line:
 
 1. `comsol/scripts/zy1_1.m`
    Runs COMSOL forward simulations for Wenner electrode measurements and exports
@@ -25,10 +25,12 @@ Use the standard EIDORS differential inversion chain as the primary research lin
    Builds the Wenner stimulation and measurement protocol.
 5. `eidors/pipeline/calc_small_jacobian.m`
    Computes the EIDORS Jacobian matrix.
-6. `eidors/pipeline/run_eidors_standard_diff_inversion.m`
-   Runs the standard cumulative and incremental time-lapse inversion.
-7. `eidors/visualization/*.m`
-   Generates section, clean 3D anomaly, and focused grouting-process figures.
+6. `eidors/pipeline/run_eidors_rbf_tilt_ridge_inversion.m`
+   Runs the selected sparse tilted-ridge RBF inversion.
+7. `eidors/visualization/plot_rbf_tilt_ridge_truth_vs_eidors_sections.m`
+   Compares the RBF inversion with COMSOL truth on validation sections.
+8. `eidors/visualization/plot_rbf_tilt_ridge_3d_timelapse.m`
+   Generates the final 3D anomaly time-lapse figures and GIF.
 
 See `docs/pipeline.md` for detailed inputs, outputs, and file dependencies.
 
@@ -36,7 +38,6 @@ See `docs/pipeline.md` for detailed inputs, outputs, and file dependencies.
 
 - `eidors/pipeline/`: core COMSOL-to-EIDORS workflow.
 - `eidors/visualization/`: final visualization scripts to keep for papers and reports.
-- `eidors/fracture_guided/`: fracture-prior inversion branch, kept as an enhanced method.
 - `archive/early_experiments/`: earlier multiscale, incremental, and path-extraction trials.
 - `src/grouting_monitoring/`: Python monitoring-data analysis package for pressure, flow,
   density, cumulative injection, and threshold warnings.
@@ -52,26 +53,29 @@ Large binary files are intentionally not tracked by default:
 Keep them in `D:\new_modle` or another external data location, then document their paths in
 `docs/data_manifest.md`.
 
-## Focused Grouting Visualization
+## Final Grouting Visualization
 
-After generating `D:\new_modle\eidors_standard_diff_result.mat`, run this in MATLAB GUI:
+After generating `D:\new_modle\eidors_diff_result_rbf_tilt_ridge_hp2e-3_l1p1e-2.mat`,
+run this in MATLAB GUI:
 
 ```matlab
 cd('D:\new_modle')
-plot_grouting_process_focus
+plot_rbf_tilt_ridge_truth_vs_eidors_sections
+plot_rbf_tilt_ridge_3d_timelapse
 ```
 
 Expected outputs:
 
 ```text
-D:\new_modle\figures\grouting_process_focus_t1.png
-D:\new_modle\figures\grouting_process_focus_t2.png
-D:\new_modle\figures\grouting_process_focus_t3.png
-D:\new_modle\figures\grouting_process_focus.gif
+D:\new_modle\figures\rbf_tilt_ridge_3d_timelapse_panels.png
+D:\new_modle\figures\rbf_tilt_ridge_3d_timelapse.gif
+D:\new_modle\figures\rbf_tilt_ridge_3d_t02.png
+...
+D:\new_modle\figures\rbf_tilt_ridge_3d_t11.png
 ```
 
-The script hides the background model and keeps only the strongest low-resistivity anomaly
-associated with grouting.
+The selected inversion uses only measured voltage changes and the EIDORS Jacobian.
+COMSOL truth is used only for validation plots, not as an inversion prior.
 
 ## Python Quick Start
 
